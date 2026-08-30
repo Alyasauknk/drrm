@@ -1,1 +1,521 @@
-index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DRRM — Rescue Today. Renew Tomorrow.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --indigo:#1B2A4A;
+    --indigo-deep:#101B33;
+    --sand:#E9DCC0;
+    --sand-light:#F3EBD6;
+    --ochre:#B5541E;
+    --leaf:#33553A;
+    --ink:#241C15;
+    --cream:#F7F2E4;
+    --line: rgba(36,28,21,0.18);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--sand);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.5;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    margin:0;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    text-transform:uppercase;
+    letter-spacing:0.12em;
+    font-size:0.72rem;
+    color:var(--ochre);
+  }
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
+
+  header{
+    position:sticky; top:0; z-index:50;
+    background:var(--sand);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 24px; max-width:1120px; margin:0 auto;
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Fraunces', serif; font-weight:700; font-size:1.05rem;
+  }
+  .brand .mark{
+    width:38px; height:38px; border-radius:50%;
+    object-fit:cover; flex-shrink:0;
+    box-shadow:0 0 0 1px var(--line);
+  }
+  nav ul{
+    list-style:none; display:flex; gap:28px; margin:0; padding:0;
+    font-size:0.92rem; font-weight:500;
+  }
+  nav ul a{text-decoration:none; border-bottom:2px solid transparent; padding-bottom:2px; transition:border-color .15s ease;}
+  nav ul a:hover{border-color:var(--ochre);}
+  .nav-right{display:flex; align-items:center; gap:16px;}
+  .nav-social{
+    display:flex; align-items:center; justify-content:center;
+    width:34px; height:34px; border-radius:50%;
+    color:var(--indigo); border:1px solid var(--line);
+    transition:background .15s ease, color .15s ease;
+    flex-shrink:0;
+  }
+  .nav-social:hover{background:var(--indigo); color:var(--cream);}
+  .nav-cta{
+    background:var(--ochre); color:var(--cream);
+    padding:9px 18px; border-radius:2px; font-weight:600; font-size:0.88rem;
+    text-decoration:none; white-space:nowrap;
+  }
+
+  .hero{
+    background:var(--indigo);
+    color:var(--cream);
+    padding:96px 24px 88px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      repeating-linear-gradient(115deg, rgba(233,220,192,0.045) 0px, rgba(233,220,192,0.045) 1px, transparent 1px, transparent 46px);
+    pointer-events:none;
+  }
+  .hero-inner{max-width:1120px; margin:0 auto; position:relative;}
+  .hero-badge{
+    display:flex; align-items:center; gap:14px; margin-bottom:26px;
+  }
+  .hero-badge img{
+    width:56px; height:56px; border-radius:50%;
+    box-shadow:0 0 0 2px rgba(247,242,228,0.35);
+  }
+  .hero h1{
+    font-size:clamp(2.4rem, 5.4vw, 4.4rem);
+    max-width:15ch;
+    line-height:1.04;
+  }
+  .hero h1 em{
+    font-style:italic; color:var(--ochre);
+  }
+  .tagline{
+    font-family:'Fraunces', serif; font-style:italic;
+    font-size:1.15rem; color:#D9A15E; margin-top:20px;
+  }
+  .motto{
+    font-family:'IBM Plex Mono', monospace; font-size:0.8rem;
+    text-transform:uppercase; letter-spacing:0.1em; color:#B9AE93;
+    margin-top:10px;
+  }
+  .motto span{color:var(--ochre); margin:0 4px;}
+  .hero p.lede{
+    max-width:52ch;
+    font-size:1.15rem;
+    margin-top:26px;
+    color:#D9CFB8;
+  }
+  .hero-actions{display:flex; gap:16px; margin-top:38px; flex-wrap:wrap;}
+  .btn{
+    display:inline-block; padding:14px 26px; border-radius:2px;
+    text-decoration:none; font-weight:600; font-size:0.95rem;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .btn-primary{background:var(--ochre); color:var(--cream);}
+  .btn-primary:hover{background:#9c4517;}
+  .btn-ghost{border:1px solid rgba(247,242,228,0.4); color:var(--cream);}
+  .btn-ghost:hover{border-color:var(--cream);}
+
+  .hero-stats{
+    display:flex; gap:48px; margin-top:64px; flex-wrap:wrap;
+    border-top:1px solid rgba(247,242,228,0.18); padding-top:28px;
+  }
+  .hero-stats div{font-family:'IBM Plex Mono', monospace;}
+  .hero-stats .num{font-size:1.6rem; color:var(--cream); display:block; font-weight:500;}
+  .hero-stats .label{font-size:0.78rem; color:#B9AE93; text-transform:uppercase; letter-spacing:0.08em;}
+
+  section{padding:88px 24px;}
+  .section-head{max-width:640px; margin-bottom:56px;}
+  .section-head h2{font-size:clamp(1.8rem, 3vw, 2.4rem); margin-top:12px;}
+  .section-head p{margin-top:16px; color:#4a4032; max-width:56ch;}
+
+  .about{background:var(--sand-light);}
+  .about-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start;
+  }
+  .about-grid p{color:#463c2d; margin:0 0 16px; font-size:1.02rem;}
+  .about-grid p:last-child{margin-bottom:0;}
+  blockquote{
+    font-family:'Fraunces', serif; font-style:italic; font-size:1.3rem;
+    color:var(--indigo); border-left:3px solid var(--ochre);
+    padding-left:22px; margin:0;
+  }
+  blockquote cite{
+    display:block; font-family:'IBM Plex Mono', monospace; font-style:normal;
+    font-size:0.78rem; color:var(--ochre); margin-top:14px; text-transform:uppercase; letter-spacing:0.06em;
+  }
+
+  .pillars-grid{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line);
+  }
+  .pillar{
+    background:var(--sand); padding:34px 26px; min-height:230px;
+    display:flex; flex-direction:column; justify-content:space-between;
+  }
+  .pillar .tag{font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:var(--leaf); text-transform:uppercase; letter-spacing:0.08em;}
+  .pillar h3{font-size:1.2rem; margin-top:14px;}
+  .pillar p{font-size:0.92rem; color:#544a3a; margin-top:10px;}
+
+  .leadership-grid{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line);
+  }
+  .leader-card{
+    background:var(--sand-light); padding:30px 26px;
+  }
+  .leader-card .tag{
+    font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:var(--ochre);
+    text-transform:uppercase; letter-spacing:0.08em;
+  }
+  .leader-card h3{font-size:1.15rem; margin-top:10px;}
+  .leader-role{font-size:0.85rem; color:#544a3a; margin-top:8px;}
+
+  .ledger-section{background:var(--indigo); color:var(--cream);}
+  .ledger-section .section-head p{color:#C9BFA6;}
+  .ledger-section .eyebrow{color:#D9A15E;}
+  .ledger{
+    border-top:1px solid rgba(247,242,228,0.22);
+  }
+  .ledger-empty{
+    padding:48px 0 36px;
+    text-align:center;
+  }
+  .ledger-empty p{
+    max-width:44ch; margin:14px auto 0; color:#C9BFA6; font-size:0.98rem;
+  }
+  .ledger-note{
+    margin-top:20px; font-family:'IBM Plex Mono', monospace; font-size:0.78rem; color:#8f8567;
+  }
+
+  .involve{
+    display:grid; grid-template-columns: 1fr 1fr; gap:64px; align-items:start;
+  }
+  .form-card{
+    background:var(--sand-light); border:1px solid var(--line); padding:36px; border-radius:2px;
+  }
+  .form-row{margin-bottom:18px;}
+  .form-row label{
+    display:block; font-family:'IBM Plex Mono', monospace; font-size:0.75rem;
+    text-transform:uppercase; letter-spacing:0.06em; margin-bottom:8px; color:#5c5240;
+  }
+  .form-row input, .form-row select{
+    width:100%; padding:12px 14px; border:1px solid var(--line);
+    background:var(--cream); font-family:'IBM Plex Sans', sans-serif; font-size:0.95rem;
+    border-radius:2px;
+  }
+  .form-row input:focus, .form-row select:focus{
+    outline:2px solid var(--ochre); outline-offset:1px;
+  }
+  .form-card .btn-primary{width:100%; border:none; cursor:pointer; margin-top:6px;}
+
+  .involve-copy h3{font-size:1.5rem; margin-bottom:16px;}
+  .involve-copy p{color:#463c2d; margin-bottom:16px;}
+  .involve-list{list-style:none; padding:0; margin:24px 0 0;}
+  .involve-list li{
+    display:flex; gap:14px; padding:14px 0; border-top:1px solid var(--line);
+    font-size:0.94rem;
+  }
+  .involve-list li .n{font-family:'IBM Plex Mono', monospace; color:var(--ochre); flex-shrink:0;}
+
+  footer{
+    background:var(--indigo-deep); color:#8f8567; padding:56px 24px 32px;
+  }
+  .footer-grid{
+    display:grid; grid-template-columns: 2fr 1fr 1fr; gap:40px;
+    padding-bottom:36px; border-bottom:1px solid rgba(247,242,228,0.1);
+  }
+  .footer-grid h4{
+    font-family:'IBM Plex Mono', monospace; font-size:0.75rem; color:#C9BFA6;
+    text-transform:uppercase; letter-spacing:0.08em; margin-bottom:16px;
+  }
+  .footer-grid ul{list-style:none; padding:0; margin:0;}
+  .footer-grid li{margin-bottom:10px; font-size:0.9rem;}
+  .footer-grid a{text-decoration:none; color:#B9AE93;}
+  .footer-grid a:hover{color:var(--cream);}
+  .footer-brand{color:#D9CFB8; font-family:'Fraunces', serif; font-size:1.1rem;}
+  .footer-motto{
+    font-family:'IBM Plex Mono', monospace; font-size:0.7rem; letter-spacing:0.08em;
+    text-transform:uppercase; color:#8f8567; margin-top:4px;
+  }
+  .footer-brand-row{display:flex; align-items:center; gap:12px; margin-bottom:12px;}
+  .footer-brand-row img{width:36px; height:36px; border-radius:50%; flex-shrink:0;}
+  .footer-bottom{
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+    padding-top:24px; font-size:0.78rem;
+  }
+  .footer-bottom .credit{color:#D9A15E; font-weight:500;}
+  .disclaimer{
+    max-width:640px; font-size:0.78rem; color:#655c47; margin-top:8px; line-height:1.6;
+  }
+
+  @media (max-width: 860px){
+    nav ul{display:none;}
+    .about-grid, .involve{grid-template-columns:1fr; gap:36px;}
+    .pillars-grid{grid-template-columns:repeat(2,1fr);}
+    .leadership-grid{grid-template-columns:1fr 1fr;}
+    .footer-grid{grid-template-columns:1fr; gap:28px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand"><img class="mark" src="logo.png" alt="DRRM emblem"> DRRM</div>
+    <nav>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#pillars">Our Cause</a></li>
+        <li><a href="#leadership">Leadership</a></li>
+        <li><a href="#action">Take Action</a></li>
+        <li><a href="#involve">Get Involved</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <a class="nav-social" href="https://www.facebook.com/profile.php?id=61594042346198" target="_blank" rel="noopener" aria-label="DRRM on Facebook">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5H16l.5-3.5h-3V7.8c0-1 .3-1.7 1.8-1.7H16.6V3.1C16.3 3 15.3 3 14.2 3c-2.3 0-3.9 1.4-3.9 4v2.9H7.8V13.5h2.5V21h3.2z"/></svg>
+      </a>
+      <a class="nav-cta" href="#involve">Join DRRM</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <img src="logo.png" alt="DRRM emblem">
+      <span class="eyebrow">Daura Senatorial Zone · Katsina North</span>
+    </div>
+    <h1>Rescue what's broken.<br>Renew what's ours.<br><em>Together.</em></h1>
+    <p class="tagline">Rescue Today. Renew Tomorrow. 🇳🇬</p>
+    <p class="motto">Unity <span>•</span> Progress <span>•</span> Development</p>
+    <p class="lede">The Dikko Radda Rescue and Renewal Movement is a community-led effort mobilizing across the Daura Senatorial Zone (Katsina North) — ward by ward, market by market — for a safer and more prosperous Katsina State.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#involve">Join the Movement</a>
+      <a class="btn btn-ghost" href="#action">Find an Action Near You</a>
+    </div>
+    <div class="hero-stats">
+      <div><span class="num">12</span><span class="label">LGAs · Daura Zone</span></div>
+      <div><span class="num">128</span><span class="label">Electoral Wards</span></div>
+      <div><span class="num">1,984</span><span class="label">Polling Units (INEC)</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">About the Movement</span>
+      <h2>Built from the ward up, not the top down.</h2>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p>DRRM began as informal conversations among market traders, farmers, and youth leaders across Katsina State who wanted a direct hand in the renewal efforts underway in their communities. What started as ward-level meetings has grown into a state-wide network of volunteers organizing around security, agriculture, education, and youth opportunity.</p>
+        <p>We are not a government office. We are neighbors organizing neighbors — carrying local concerns upward and carrying information back down, so that renewal reaches the last mile: the village square, the primary school, the grain market.</p>
+      </div>
+      <blockquote>
+        Renewal isn't announced from a podium. It's built one ward meeting at a time.
+        — DRRM Founding Charter
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="pillars">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Our Cause</span>
+      <h2>Six pillars, one movement.</h2>
+      <p>Each pillar is led by a volunteer working group that meets monthly with ward coordinators to track progress and surface local needs.</p>
+    </div>
+    <div class="pillars-grid">
+      <div class="pillar">
+        <div>
+          <span class="tag">Security</span>
+          <h3>Safer Roads &amp; Villages</h3>
+        </div>
+        <p>Community watch coordination and support for local vigilance groups working alongside state security efforts.</p>
+      </div>
+      <div class="pillar">
+        <div>
+          <span class="tag">Agriculture</span>
+          <h3>Farmer Support Network</h3>
+        </div>
+        <p>Linking smallholder farmers to inputs, extension advice, and fair market access across the growing season.</p>
+      </div>
+      <div class="pillar">
+        <div>
+          <span class="tag">Education</span>
+          <h3>Every Ward, A School</h3>
+        </div>
+        <p>Volunteer literacy drives and advocacy for classroom infrastructure in underserved wards.</p>
+      </div>
+      <div class="pillar">
+        <div>
+          <span class="tag">Youth</span>
+          <h3>Skills &amp; Opportunity</h3>
+        </div>
+        <p>Vocational training partnerships and small-business mentorship for young people across the state.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="leadership">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Leadership</span>
+      <h2>Who's coordinating the movement.</h2>
+    </div>
+    <div class="leadership-grid">
+      <div class="leader-card">
+        <span class="tag">Patron</span>
+        <h3>Barr. Murtala Aliyu Kankia</h3>
+        <p class="leader-role">National Legal Adviser, APC</p>
+      </div>
+      <div class="leader-card">
+        <span class="tag">Chairman</span>
+        <h3>Mal. Nura Surajo</h3>
+      </div>
+      <div class="leader-card">
+        <span class="tag">Secretary</span>
+        <h3>Alyasau Adamu</h3>
+      </div>
+      <div class="leader-card">
+        <span class="tag">Media &amp; Publicity</span>
+        <h3>Murtala Abdullahi Kankia</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ledger-section" id="action">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Take Action</span>
+      <h2>Upcoming ward meetings &amp; town halls.</h2>
+      <p>Every listing is organized by local volunteers. Show up, sign the roll, and bring a neighbor.</p>
+    </div>
+    <div class="ledger" id="ledger">
+      <div class="ledger-empty">
+        <span class="eyebrow" style="color:#D9A15E;">No events scheduled yet</span>
+        <p>Ward meetings and town halls will be listed here as soon as they're organized. Check back soon, or sign up below to be notified.</p>
+      </div>
+    </div>
+    <p class="ledger-note">Want to organize the first meeting in your ward? Reach out through the Get Involved form below.</p>
+  </div>
+</section>
+
+<section id="involve">
+  <div class="wrap">
+    <div class="involve">
+      <div class="involve-copy">
+        <span class="eyebrow">Get Involved</span>
+        <h3>Three ways to join in.</h3>
+        <p>Sign up below, and a ward coordinator will follow up within a few days.</p>
+        <ul class="involve-list">
+          <li><span class="n">01</span> Attend a ward meeting and meet your local coordinator.</li>
+          <li><span class="n">02</span> Volunteer for one of the six pillar working groups.</li>
+          <li><span class="n">03</span> Host a listening session in your own community.</li>
+        </ul>
+      </div>
+      <form class="form-card" onsubmit="event.preventDefault(); this.querySelector('.btn-primary').textContent='Thank you — a coordinator will reach out';">
+        <div class="form-row">
+          <label for="name">Full name</label>
+          <input id="name" type="text" placeholder="Your name" required>
+        </div>
+        <div class="form-row">
+          <label for="phone">Phone number</label>
+          <input id="phone" type="tel" placeholder="080..." required>
+        </div>
+        <div class="form-row">
+          <label for="lga">Local Government Area</label>
+          <select id="lga" required>
+            <option value="">Select your LGA</option>
+            <option>Daura</option>
+            <option>Zango</option>
+            <option>Baure</option>
+            <option>Mai'Adua</option>
+            <option>Kaita</option>
+            <option>Sandamu</option>
+            <option>Other (Daura Zone)</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="interest">I'd like to help with</label>
+          <select id="interest">
+            <option>Security</option>
+            <option>Agriculture</option>
+            <option>Education</option>
+            <option>Youth &amp; Skills</option>
+            <option>Not sure yet</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" type="submit">Sign Up</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-row">
+          <img src="logo.png" alt="DRRM emblem">
+          <div>
+            <div class="footer-brand">Dikko Radda Rescue &amp; Renewal Movement</div>
+            <div class="footer-motto">Unity • Progress • Development</div>
+          </div>
+        </div>
+        <p class="disclaimer">DRRM is an independent, volunteer-led grassroots support network. This site is a placeholder template — replace the contact details and event listings with your movement's official information before publishing.</p>
+      </div>
+      <div>
+        <h4>Movement</h4>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#pillars">Our Cause</a></li>
+          <li><a href="#action">Take Action</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:drrarmapc@gmail.com">drrarmapc@gmail.com</a></li>
+          <li><a href="tel:+2348121338066">+234 812 133 8066</a></li>
+          <li><a href="#">Katsina State, Nigeria</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61594042346198" target="_blank" rel="noopener">Facebook →</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 DRRM. All rights reserved.</span>
+      <span class="
